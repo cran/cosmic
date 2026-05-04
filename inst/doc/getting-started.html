@@ -1,0 +1,3594 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Introduction to cosmic</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<script>$(document).ready(function(){
+    if (typeof $('[data-toggle="tooltip"]').tooltip === 'function') {
+        $('[data-toggle="tooltip"]').tooltip();
+    }
+    if ($('[data-toggle="popover"]').popover === 'function') {
+        $('[data-toggle="popover"]').popover();
+    }
+});
+</script>
+<style type="text/css">
+.lightable-minimal {
+border-collapse: separate;
+border-spacing: 16px 1px;
+width: 100%;
+margin-bottom: 10px;
+}
+.lightable-minimal td {
+margin-left: 5px;
+margin-right: 5px;
+}
+.lightable-minimal th {
+margin-left: 5px;
+margin-right: 5px;
+}
+.lightable-minimal thead tr:last-child th {
+border-bottom: 2px solid #00000050;
+empty-cells: hide;
+}
+.lightable-minimal tbody tr:first-child td {
+padding-top: 0.5em;
+}
+.lightable-minimal.lightable-hover tbody tr:hover {
+background-color: #f5f5f5;
+}
+.lightable-minimal.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-classic {
+border-top: 0.16em solid #111111;
+border-bottom: 0.16em solid #111111;
+width: 100%;
+margin-bottom: 10px;
+margin: 10px 5px;
+}
+.lightable-classic tfoot tr td {
+border: 0;
+}
+.lightable-classic tfoot tr:first-child td {
+border-top: 0.14em solid #111111;
+}
+.lightable-classic caption {
+color: #222222;
+}
+.lightable-classic td {
+padding-left: 5px;
+padding-right: 5px;
+color: #222222;
+}
+.lightable-classic th {
+padding-left: 5px;
+padding-right: 5px;
+font-weight: normal;
+color: #222222;
+}
+.lightable-classic thead tr:last-child th {
+border-bottom: 0.10em solid #111111;
+}
+.lightable-classic.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-classic.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-classic-2 {
+border-top: 3px double #111111;
+border-bottom: 3px double #111111;
+width: 100%;
+margin-bottom: 10px;
+}
+.lightable-classic-2 tfoot tr td {
+border: 0;
+}
+.lightable-classic-2 tfoot tr:first-child td {
+border-top: 3px double #111111;
+}
+.lightable-classic-2 caption {
+color: #222222;
+}
+.lightable-classic-2 td {
+padding-left: 5px;
+padding-right: 5px;
+color: #222222;
+}
+.lightable-classic-2 th {
+padding-left: 5px;
+padding-right: 5px;
+font-weight: normal;
+color: #222222;
+}
+.lightable-classic-2 tbody tr:last-child td {
+border-bottom: 3px double #111111;
+}
+.lightable-classic-2 thead tr:last-child th {
+border-bottom: 1px solid #111111;
+}
+.lightable-classic-2.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-classic-2.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-material {
+min-width: 100%;
+white-space: nowrap;
+table-layout: fixed;
+font-family: Roboto, sans-serif;
+border: 1px solid #EEE;
+border-collapse: collapse;
+margin-bottom: 10px;
+}
+.lightable-material tfoot tr td {
+border: 0;
+}
+.lightable-material tfoot tr:first-child td {
+border-top: 1px solid #EEE;
+}
+.lightable-material th {
+height: 56px;
+padding-left: 16px;
+padding-right: 16px;
+}
+.lightable-material td {
+height: 52px;
+padding-left: 16px;
+padding-right: 16px;
+border-top: 1px solid #eeeeee;
+}
+.lightable-material.lightable-hover tbody tr:hover {
+background-color: #f5f5f5;
+}
+.lightable-material.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-material.lightable-striped tbody td {
+border: 0;
+}
+.lightable-material.lightable-striped thead tr:last-child th {
+border-bottom: 1px solid #ddd;
+}
+.lightable-material-dark {
+min-width: 100%;
+white-space: nowrap;
+table-layout: fixed;
+font-family: Roboto, sans-serif;
+border: 1px solid #FFFFFF12;
+border-collapse: collapse;
+margin-bottom: 10px;
+background-color: #363640;
+}
+.lightable-material-dark tfoot tr td {
+border: 0;
+}
+.lightable-material-dark tfoot tr:first-child td {
+border-top: 1px solid #FFFFFF12;
+}
+.lightable-material-dark th {
+height: 56px;
+padding-left: 16px;
+padding-right: 16px;
+color: #FFFFFF60;
+}
+.lightable-material-dark td {
+height: 52px;
+padding-left: 16px;
+padding-right: 16px;
+color: #FFFFFF;
+border-top: 1px solid #FFFFFF12;
+}
+.lightable-material-dark.lightable-hover tbody tr:hover {
+background-color: #FFFFFF12;
+}
+.lightable-material-dark.lightable-striped tbody tr:nth-child(even) {
+background-color: #FFFFFF12;
+}
+.lightable-material-dark.lightable-striped tbody td {
+border: 0;
+}
+.lightable-material-dark.lightable-striped thead tr:last-child th {
+border-bottom: 1px solid #FFFFFF12;
+}
+.lightable-paper {
+width: 100%;
+margin-bottom: 10px;
+color: #444;
+}
+.lightable-paper tfoot tr td {
+border: 0;
+}
+.lightable-paper tfoot tr:first-child td {
+border-top: 1px solid #00000020;
+}
+.lightable-paper thead tr:last-child th {
+color: #666;
+vertical-align: bottom;
+border-bottom: 1px solid #00000020;
+line-height: 1.15em;
+padding: 10px 5px;
+}
+.lightable-paper td {
+vertical-align: middle;
+border-bottom: 1px solid #00000010;
+line-height: 1.15em;
+padding: 7px 5px;
+}
+.lightable-paper.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-paper.lightable-striped tbody tr:nth-child(even) {
+background-color: #00000008;
+}
+.lightable-paper.lightable-striped tbody td {
+border: 0;
+}
+</style>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Introduction to cosmic</h1>
+
+
+
+<p>This vignette uses data from the Seattle Police Department, the same
+data featured in <a href="https://www.tandfonline.com/doi/full/10.1080/01621459.2025.2597050">Ridgeway
+(2026)</a>. The dataset is included with <code>cosmic</code>. Running
+the Stan model fit can take several hours, so the vignette renders from
+a small precomputed object that stores diagnostics, officer summaries,
+and selected posterior draws from the Seattle fit.</p>
+<div id="load-the-seattle-example" class="section level2">
+<h2>Load the Seattle example</h2>
+<p>The demo data are distributed as a single data frame <code>d</code>
+in the package <code>extdata</code> directory.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>path <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;dataSPD.RData&quot;</span>, <span class="at">package =</span> <span class="st">&quot;cosmic&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">nzchar</span>(path)) {</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  path_candidates <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>    <span class="fu">file.path</span>(vignette_dir, <span class="st">&quot;..&quot;</span>, <span class="st">&quot;inst&quot;</span>, <span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;dataSPD.RData&quot;</span>),</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>    <span class="fu">file.path</span>(<span class="st">&quot;..&quot;</span>, <span class="st">&quot;inst&quot;</span>, <span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;dataSPD.RData&quot;</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>    <span class="fu">file.path</span>(<span class="st">&quot;inst&quot;</span>, <span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;dataSPD.RData&quot;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>  )</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>  path <span class="ot">&lt;-</span> path_candidates[<span class="fu">file.exists</span>(path_candidates)][<span class="dv">1</span>]</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>}</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.na</span>(path) <span class="sc">||</span> <span class="sc">!</span><span class="fu">nzchar</span>(path)) {</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;Could not find &#39;dataSPD.RData&#39; in the installed package or source tree.&quot;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>}</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="fu">load</span>(path)</span></code></pre></div>
+<p>Each row is an officer-incident record. <code>id</code> identifies
+the incident, <code>idOff</code> identifies the officer, and
+<code>y</code> is the officer’s highest observed force level on an
+ordinal scale from 1 to 4. Incidents with no within-incident variation
+in force have already been removed, since they do not contribute
+information to the conditional likelihood. The resulting dataset is
+already in the format expected by <code>cosmic()</code>: one row per
+officer within incident, with the outcome coded as consecutive integers
+starting at 1.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>seattle_overview <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>  <span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;Officer-incident rows&quot;</span>, <span class="st">&quot;Incidents&quot;</span>, <span class="st">&quot;Officers&quot;</span>, <span class="st">&quot;Force levels&quot;</span>),</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="at">value =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(d),</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>            <span class="fu">length</span>(<span class="fu">unique</span>(d<span class="sc">$</span>id)),</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>            <span class="fu">length</span>(<span class="fu">unique</span>(d<span class="sc">$</span>idOff)),</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>            <span class="fu">length</span>(<span class="fu">unique</span>(d<span class="sc">$</span>y))))</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>seattle_overview</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt;                quantity value</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 1 Officer-incident rows 37016</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; 2             Incidents  4821</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; 3              Officers  1503</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; 4          Force levels     4</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>force_distribution <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="at">force_level =</span> <span class="fu">as.integer</span>(<span class="fu">names</span>(<span class="fu">table</span>(d<span class="sc">$</span>y))),</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="at">count =</span> <span class="fu">as.integer</span>(<span class="fu">table</span>(d<span class="sc">$</span>y)))</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>force_distribution</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;   force_level count</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; 1           1 28807</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; 2           2  6243</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; 3           3  1885</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; 4           4    81</span></span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>officers_per_incident <span class="ot">&lt;-</span> <span class="fu">table</span>(<span class="fu">table</span>(d<span class="sc">$</span>id))</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>incident_size_distribution <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="at">officers_in_incident =</span> <span class="fu">as.integer</span>(<span class="fu">names</span>(officers_per_incident)),</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="at">number_of_incidents =</span> <span class="fu">as.integer</span>(officers_per_incident)</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>)</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>incident_size_distribution</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;    officers_in_incident number_of_incidents</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; 1                     2                 190</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; 2                     3                 406</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; 3                     4                 581</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; 4                     5                 630</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; 5                     6                 523</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; 6                     7                 427</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; 7                     8                 378</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; 8                     9                 308</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; 9                    10                 258</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; 10                   11                 244</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; 11                   12                 183</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt; 12                   13                 174</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; 13                   14                 127</span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; 14                   15                 108</span></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="co">#&gt; 15                   16                  99</span></span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a><span class="co">#&gt; 16                   17                  64</span></span>
+<span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a><span class="co">#&gt; 17                   18                  70</span></span>
+<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a><span class="co">#&gt; 18                   19                  51</span></span></code></pre></div>
+</div>
+<div id="fit-the-cosmic-model" class="section level2">
+<h2>Fit the COSMIC model</h2>
+<p>To fit the conditional ordinal stereotype model, use the
+<code>cosmic()</code> function. This compiles the Stan program, prepares
+the Seattle data, and draws samples from the posterior distribution for
+the officer effects <span class="math inline">\(\boldsymbol\lambda\)</span> and the ordinal score
+parameters <span class="math inline">\(\mathbf{s}\)</span>. The
+conditional likelihood calculation is parallelized across incidents, so
+<code>threads</code> controls within-chain parallelism. In this example
+it is usually better to let chains run sequentially
+(<code>cores = 1</code>) and use the available CPU budget inside each
+chain.</p>
+<p>COSMIC fits models through <code>cmdstanr</code>, which is
+distributed through the Stan R-universe rather than CRAN. If
+<code>cmdstanr</code> or CmdStan is not already installed, run:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;cmdstanr&quot;</span>,</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>                 <span class="at">repos =</span> <span class="fu">c</span>(<span class="st">&quot;https://stan-dev.r-universe.dev&quot;</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>                           <span class="fu">getOption</span>(<span class="st">&quot;repos&quot;</span>)))</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>cmdstanr<span class="sc">::</span><span class="fu">install_cmdstan</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># 5-6 hours?</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">cosmic</span>(d,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>              <span class="at">incidentID =</span> id,</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>              <span class="at">officerID  =</span> idOff,</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>              <span class="at">y          =</span> y,</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>              <span class="at">iter       =</span> <span class="dv">10000</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>              <span class="at">chains     =</span> <span class="dv">4</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>              <span class="at">cores      =</span> <span class="dv">1</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>              <span class="at">threads    =</span> <span class="dv">8</span>)</span></code></pre></div>
+</div>
+<div id="check-sampler-diagnostics" class="section level2">
+<h2>Check sampler diagnostics</h2>
+<p>After fitting, start by reviewing convergence and Hamiltonian Monte
+Carlo diagnostics. The most important questions are whether the chains
+mixed well, whether effective sample sizes are adequate, and whether the
+Hamiltonian Monte Carlo sampler encountered pathologies such as
+divergences.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">diagnose</span>(fit)</span></code></pre></div>
+<pre><code>#&gt; COSMIC fit diagnostics: OK 
+#&gt;   Max R-hat: 1.001 
+#&gt;   Min n_eff: 7172.822 
+#&gt;   Divergences: 0 
+#&gt;   Max treedepth saturations: 0 
+#&gt;   Low E-BFMI chains: none 
+#&gt; No major diagnostic problems detected.</code></pre>
+</div>
+<div id="summarize-officers-relative-to-their-peers" class="section level2">
+<h2>Summarize officers relative to their peers</h2>
+<p>The next step is to summarize each officer relative to their peer
+group. The officer-specific parameters <span class="math inline">\(\lambda_i\)</span> are not individually
+identified; only contrasts between officers are meaningful. For that
+reason, <code>officer_summary()</code> reports each officer relative to
+a set of peers for whom the data are informative enough to estimate
+differences in <span class="math inline">\(\lambda\)</span> with useful
+precision.</p>
+<p>The prior standard deviation on the <span class="math inline">\(\lambda_i\)</span> is set with
+<code>priorSD_lambda</code> when calling <code>cosmic()</code>, with the
+default equal to 2. The prior variance for the difference of <span class="math inline">\(\lambda_i\)</span> and <span class="math inline">\(\lambda_j\)</span> is
+<code>2*priorSD_lambda^2</code>. Officers <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> will be considered peers if their
+posterior variance, <span class="math inline">\(\mathrm{Var}(\lambda_i-\lambda_j\mid\mathrm{data})
+&lt; \mathtt{pct\_threshold} \times 2 \times
+\mathtt{priorSD\_lambda}^2\)</span>. <code>pct_threshold</code> is the
+percent reduction in variance in the difference between two officers’
+values of <span class="math inline">\(\lambda\)</span> needed in order
+for them to be considered peers, with the default set to 0.25.
+<code>officer_summary()</code> will also compute the probability that
+the officer is in the top or bottom <code>flag_officer_tail_pct</code>
+of the distribution of <span class="math inline">\(\lambda\)</span> in
+their peer group, with the default set to 5%.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>flag_officer_tail_pct <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>off_summary <span class="ot">&lt;-</span> <span class="fu">officer_summary</span>(fit,</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>                               <span class="at">pct_threshold =</span> <span class="fl">0.25</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>                               <span class="at">pct_tail =</span> flag_officer_tail_pct)</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="fu">head</span>(off_summary)</span></code></pre></div>
+<pre><code>#&gt;   idOffOrig idOff nPeers nInc force1 force2 force3 force4 pRankToppct
+#&gt; 1         1     1    426    2      1      1      0      0     0.25785
+#&gt; 2         2     2      0    1      1      0      0      0          NA
+#&gt; 3         3     3    471    2      1      1      0      0     0.16500
+#&gt; 4         4     4     74    5      5      0      0      0     0.00005
+#&gt; 5         5     5    846   33     33      0      0      0     0.00000
+#&gt; 6         6     6      0    2      2      0      0      0          NA
+#&gt;   pRankBotpct      lamMean    lam025     lam975
+#&gt; 1     0.10820  0.333570433 -2.377860  2.8710224
+#&gt; 2          NA           NA        NA         NA
+#&gt; 3     0.14960 -0.003180971 -2.683507  2.5165607
+#&gt; 4     0.95380 -3.242193464 -6.172846 -0.7727395
+#&gt; 5     0.95355 -3.510387239 -5.999311 -1.6184494
+#&gt; 6          NA           NA        NA         NA</code></pre>
+<p>The resulting table includes the number of peers for each officer,
+incident counts, force-category counts, and posterior summaries of each
+officer’s latent propensity relative to peers. <code>lamMean</code>
+reports the posterior mean for the difference between <span class="math inline">\(\lambda_i\)</span> and the mean of the <span class="math inline">\(\lambda\)</span>s in officer <span class="math inline">\(i\)</span>’s peer group. <code>lam025</code> and
+<code>lam975</code> give the endpoints of the 95% credible interval.
+Some officers have no reported peers because their force counts are too
+sparse for precise estimation of their <span class="math inline">\(\lambda\)</span>, or because they are weakly
+connected to the part of the officer network where pairwise contrasts
+can be estimated well.</p>
+<p>The value of <span class="math inline">\(\lambda\)</span> can be
+interpreted as a relative risk of using a more serious force level.
+<span class="math display">\[
+\frac{P(Y=y_2|\lambda=\lambda_0)}{P(Y=y_1|\lambda=\lambda_0)} =
+\frac{P(Y=y_2|\lambda=0)}{P(Y=y_1|\lambda=0)}
+e^{\left(s_{y_2}-s_{y_1}\right)\lambda_0}
+\]</span> Since <span class="math inline">\(s_0=0\)</span> and <span class="math inline">\(s_1=1\)</span>, one way of expressing <span class="math inline">\(\lambda\)</span> is <span class="math display">\[
+e^{\lambda_0} =
+\frac{\frac{P(Y=1|\lambda=\lambda_0)}{P(Y=0|\lambda=\lambda_0)}}
+{\frac{P(Y=1|\lambda=0)}{P(Y=0|\lambda=0)}}
+\]</span> The relative risk ratio of using Level 1 versus Level 0 force
+for an officer with <span class="math inline">\(\lambda=\lambda_0\)</span> compared to the average
+of their peer group.</p>
+</div>
+<div id="flag-officers-in-the-tails-of-the-peer-distribution" class="section level2">
+<h2>Flag officers in the tails of the peer distribution</h2>
+<p>To focus attention on officers with strong posterior evidence of
+being unusually high or low relative to peers, filter the officer
+summary into an outlier report. <code>outlier_report()</code> keeps only
+those officers with posterior probability exceeding
+<code>prob_outlier</code> of being in either the top or bottom
+<code>pct_tail</code> of the peer-group distribution of <span class="math inline">\(\lambda\)</span>.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>outliers <span class="ot">&lt;-</span> <span class="fu">outlier_report</span>(off_summary, <span class="at">prob_outlier =</span> <span class="fl">0.9</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">head</span>(outliers, <span class="dv">10</span>)</span></code></pre></div>
+<pre><code>#&gt;    idOffOrig idOff nPeers nInc force1 force2 force3 force4 pRankToppct
+#&gt; 1         28    28   1170   37     12     24      1      0     0.99855
+#&gt; 2        836   836   1188   75     33     39      2      1     0.99735
+#&gt; 3       1450  1450    864    7      0      6      1      0     0.98625
+#&gt; 4       1006  1006   1042    9      1      8      0      0     0.98010
+#&gt; 5        182   182   1187   79     25     43     11      0     0.97370
+#&gt; 6       1341  1341   1153   29      8     12      9      0     0.96065
+#&gt; 7        517   517    104    5      5      0      0      0     0.00040
+#&gt; 8       1447  1447    165    7      7      0      0      0     0.00035
+#&gt; 9        603   603    179    4      4      0      0      0     0.00035
+#&gt; 10       428   428     42    5      5      0      0      0     0.00030
+#&gt;    pRankBotpct   lamMean    lam025     lam975
+#&gt; 1      0.00000  3.001081  2.278690  3.7535805
+#&gt; 2      0.00000  2.634561  2.119185  3.1536983
+#&gt; 3      0.00000  3.705152  1.734301  6.0632103
+#&gt; 4      0.00000  3.316528  1.781626  5.0991616
+#&gt; 5      0.00000  2.445398  1.907371  2.9878141
+#&gt; 6      0.00000  2.651643  1.778980  3.5635044
+#&gt; 7      0.92700 -2.827792 -5.829419 -0.4328217
+#&gt; 8      0.93600 -2.937077 -5.929507 -0.5594303
+#&gt; 9      0.95665 -3.219114 -6.088955 -0.7492189
+#&gt; 10     0.93415 -2.971142 -5.965520 -0.5442428</code></pre>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>  outliers_display <span class="ot">&lt;-</span> outliers</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  prob_cols <span class="ot">&lt;-</span> <span class="fu">names</span>(outliers_display) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;pRankToppct&quot;</span>, <span class="st">&quot;pRankBotpct&quot;</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  tail_pct_label <span class="ot">&lt;-</span> <span class="fu">formatC</span>(<span class="dv">100</span> <span class="sc">*</span> flag_officer_tail_pct,</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>                            <span class="at">format =</span> <span class="st">&quot;fg&quot;</span>, <span class="at">digits =</span> <span class="dv">3</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="fu">names</span>(outliers_display)[<span class="fu">names</span>(outliers_display) <span class="sc">==</span> <span class="st">&quot;pRankToppct&quot;</span>] <span class="ot">&lt;-</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>    <span class="fu">paste0</span>(<span class="st">&quot;Prob. top &quot;</span>, tail_pct_label, <span class="st">&quot;%&quot;</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="fu">names</span>(outliers_display)[<span class="fu">names</span>(outliers_display) <span class="sc">==</span> <span class="st">&quot;pRankBotpct&quot;</span>] <span class="ot">&lt;-</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>    <span class="fu">paste0</span>(<span class="st">&quot;Prob. bottom &quot;</span>, tail_pct_label, <span class="st">&quot;%&quot;</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>  outliers_display[prob_cols] <span class="ot">&lt;-</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>    <span class="fu">lapply</span>(outliers_display[prob_cols],</span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a>           <span class="cf">function</span>(x) <span class="fu">sprintf</span>(<span class="st">&quot;%.2f&quot;</span>, x))</span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a></span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a>  digits <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">ncol</span>(outliers_display))</span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a>  digits[<span class="fu">seq.int</span>(<span class="fu">length</span>(digits)<span class="sc">-</span><span class="dv">4</span>,<span class="fu">length</span>(digits))] <span class="ot">&lt;-</span> <span class="dv">2</span><span class="dt">L</span></span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a>    outliers_display,</span>
+<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a>    <span class="at">format =</span> <span class="st">&quot;html&quot;</span>,</span>
+<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a>    <span class="at">digits =</span> digits,</span>
+<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Officers with strong posterior evidence of being in the tails of the peer distribution&quot;</span>,</span>
+<span id="cb13-21"><a href="#cb13-21" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">rep</span>(<span class="st">&quot;r&quot;</span>, <span class="fu">ncol</span>(outliers_display))) <span class="sc">|&gt;</span></span>
+<span id="cb13-22"><a href="#cb13-22" tabindex="-1"></a>    kableExtra<span class="sc">::</span><span class="fu">kable_styling</span>(</span>
+<span id="cb13-23"><a href="#cb13-23" tabindex="-1"></a>      <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">&quot;striped&quot;</span>, <span class="st">&quot;hover&quot;</span>, <span class="st">&quot;condensed&quot;</span>, <span class="st">&quot;responsive&quot;</span>),</span>
+<span id="cb13-24"><a href="#cb13-24" tabindex="-1"></a>      <span class="at">full_width =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb13-25"><a href="#cb13-25" tabindex="-1"></a>      <span class="at">position =</span> <span class="st">&quot;center&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-26"><a href="#cb13-26" tabindex="-1"></a>    kableExtra<span class="sc">::</span><span class="fu">row_spec</span>(<span class="dv">0</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span id="cb13-27"><a href="#cb13-27" tabindex="-1"></a>                         <span class="at">background =</span> <span class="st">&quot;#2C3E50&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-28"><a href="#cb13-28" tabindex="-1"></a>    kableExtra<span class="sc">::</span><span class="fu">column_spec</span>(<span class="dv">1</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-29"><a href="#cb13-29" tabindex="-1"></a>    kableExtra<span class="sc">::</span><span class="fu">scroll_box</span>(<span class="at">width =</span> <span class="st">&quot;100%&quot;</span>, <span class="at">height =</span> <span class="st">&quot;320px&quot;</span>)</span></code></pre></div>
+<div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:320px; overflow-x: scroll; width:100%; ">
+<table class="table table-striped table-hover table-condensed table-responsive" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<caption>
+Officers with strong posterior evidence of being in the tails of the
+peer distribution
+</caption>
+<thead>
+<tr>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+idOffOrig
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+idOff
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+nPeers
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+nInc
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+force1
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+force2
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+force3
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+force4
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+Prob. top 5%
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+Prob. bottom 5%
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+lamMean
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+lam025
+</th>
+<th style="text-align:right;font-weight: bold;color: white !important;background-color: rgba(44, 62, 80, 255) !important;position: sticky; top:0; background-color: #FFFFFF;">
+lam975
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+28
+</td>
+<td style="text-align:right;">
+28
+</td>
+<td style="text-align:right;">
+1170
+</td>
+<td style="text-align:right;">
+37
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+24
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+1.00
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+3.00
+</td>
+<td style="text-align:right;">
+2.28
+</td>
+<td style="text-align:right;">
+3.75
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+836
+</td>
+<td style="text-align:right;">
+836
+</td>
+<td style="text-align:right;">
+1188
+</td>
+<td style="text-align:right;">
+75
+</td>
+<td style="text-align:right;">
+33
+</td>
+<td style="text-align:right;">
+39
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+1.00
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+2.63
+</td>
+<td style="text-align:right;">
+2.12
+</td>
+<td style="text-align:right;">
+3.15
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+1450
+</td>
+<td style="text-align:right;">
+1450
+</td>
+<td style="text-align:right;">
+864
+</td>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.99
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+3.71
+</td>
+<td style="text-align:right;">
+1.73
+</td>
+<td style="text-align:right;">
+6.06
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+1006
+</td>
+<td style="text-align:right;">
+1006
+</td>
+<td style="text-align:right;">
+1042
+</td>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.98
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+3.32
+</td>
+<td style="text-align:right;">
+1.78
+</td>
+<td style="text-align:right;">
+5.10
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+182
+</td>
+<td style="text-align:right;">
+182
+</td>
+<td style="text-align:right;">
+1187
+</td>
+<td style="text-align:right;">
+79
+</td>
+<td style="text-align:right;">
+25
+</td>
+<td style="text-align:right;">
+43
+</td>
+<td style="text-align:right;">
+11
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.97
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+2.45
+</td>
+<td style="text-align:right;">
+1.91
+</td>
+<td style="text-align:right;">
+2.99
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+1341
+</td>
+<td style="text-align:right;">
+1341
+</td>
+<td style="text-align:right;">
+1153
+</td>
+<td style="text-align:right;">
+29
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.96
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+2.65
+</td>
+<td style="text-align:right;">
+1.78
+</td>
+<td style="text-align:right;">
+3.56
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+517
+</td>
+<td style="text-align:right;">
+517
+</td>
+<td style="text-align:right;">
+104
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.93
+</td>
+<td style="text-align:right;">
+-2.83
+</td>
+<td style="text-align:right;">
+-5.83
+</td>
+<td style="text-align:right;">
+-0.43
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+1447
+</td>
+<td style="text-align:right;">
+1447
+</td>
+<td style="text-align:right;">
+165
+</td>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.94
+</td>
+<td style="text-align:right;">
+-2.94
+</td>
+<td style="text-align:right;">
+-5.93
+</td>
+<td style="text-align:right;">
+-0.56
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+603
+</td>
+<td style="text-align:right;">
+603
+</td>
+<td style="text-align:right;">
+179
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.96
+</td>
+<td style="text-align:right;">
+-3.22
+</td>
+<td style="text-align:right;">
+-6.09
+</td>
+<td style="text-align:right;">
+-0.75
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+428
+</td>
+<td style="text-align:right;">
+428
+</td>
+<td style="text-align:right;">
+42
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.93
+</td>
+<td style="text-align:right;">
+-2.97
+</td>
+<td style="text-align:right;">
+-5.97
+</td>
+<td style="text-align:right;">
+-0.54
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+427
+</td>
+<td style="text-align:right;">
+427
+</td>
+<td style="text-align:right;">
+156
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.92
+</td>
+<td style="text-align:right;">
+-2.83
+</td>
+<td style="text-align:right;">
+-5.78
+</td>
+<td style="text-align:right;">
+-0.47
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+1027
+</td>
+<td style="text-align:right;">
+1027
+</td>
+<td style="text-align:right;">
+51
+</td>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.93
+</td>
+<td style="text-align:right;">
+-2.94
+</td>
+<td style="text-align:right;">
+-5.94
+</td>
+<td style="text-align:right;">
+-0.52
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+321
+</td>
+<td style="text-align:right;">
+321
+</td>
+<td style="text-align:right;">
+166
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.93
+</td>
+<td style="text-align:right;">
+-2.90
+</td>
+<td style="text-align:right;">
+-5.84
+</td>
+<td style="text-align:right;">
+-0.51
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+372
+</td>
+<td style="text-align:right;">
+372
+</td>
+<td style="text-align:right;">
+112
+</td>
+<td style="text-align:right;">
+15
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+3
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.96
+</td>
+<td style="text-align:right;">
+-3.25
+</td>
+<td style="text-align:right;">
+-6.16
+</td>
+<td style="text-align:right;">
+-0.79
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+737
+</td>
+<td style="text-align:right;">
+737
+</td>
+<td style="text-align:right;">
+322
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.91
+</td>
+<td style="text-align:right;">
+-2.83
+</td>
+<td style="text-align:right;">
+-5.71
+</td>
+<td style="text-align:right;">
+-0.50
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+265
+</td>
+<td style="text-align:right;">
+265
+</td>
+<td style="text-align:right;">
+115
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.93
+</td>
+<td style="text-align:right;">
+-2.85
+</td>
+<td style="text-align:right;">
+-5.86
+</td>
+<td style="text-align:right;">
+-0.50
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+191
+</td>
+<td style="text-align:right;">
+191
+</td>
+<td style="text-align:right;">
+39
+</td>
+<td style="text-align:right;">
+13
+</td>
+<td style="text-align:right;">
+13
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.93
+</td>
+<td style="text-align:right;">
+-2.94
+</td>
+<td style="text-align:right;">
+-5.92
+</td>
+<td style="text-align:right;">
+-0.59
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+31
+</td>
+<td style="text-align:right;">
+31
+</td>
+<td style="text-align:right;">
+289
+</td>
+<td style="text-align:right;">
+3
+</td>
+<td style="text-align:right;">
+3
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.95
+</td>
+<td style="text-align:right;">
+-3.25
+</td>
+<td style="text-align:right;">
+-6.07
+</td>
+<td style="text-align:right;">
+-0.77
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+1201
+</td>
+<td style="text-align:right;">
+1201
+</td>
+<td style="text-align:right;">
+270
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.91
+</td>
+<td style="text-align:right;">
+-2.79
+</td>
+<td style="text-align:right;">
+-5.71
+</td>
+<td style="text-align:right;">
+-0.48
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+19
+</td>
+<td style="text-align:right;">
+19
+</td>
+<td style="text-align:right;">
+182
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.92
+</td>
+<td style="text-align:right;">
+-2.76
+</td>
+<td style="text-align:right;">
+-5.73
+</td>
+<td style="text-align:right;">
+-0.43
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+326
+</td>
+<td style="text-align:right;">
+326
+</td>
+<td style="text-align:right;">
+507
+</td>
+<td style="text-align:right;">
+11
+</td>
+<td style="text-align:right;">
+11
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.90
+</td>
+<td style="text-align:right;">
+-2.99
+</td>
+<td style="text-align:right;">
+-5.85
+</td>
+<td style="text-align:right;">
+-0.75
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+1356
+</td>
+<td style="text-align:right;">
+1356
+</td>
+<td style="text-align:right;">
+185
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.91
+</td>
+<td style="text-align:right;">
+-2.78
+</td>
+<td style="text-align:right;">
+-5.74
+</td>
+<td style="text-align:right;">
+-0.43
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+245
+</td>
+<td style="text-align:right;">
+245
+</td>
+<td style="text-align:right;">
+95
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.92
+</td>
+<td style="text-align:right;">
+-2.82
+</td>
+<td style="text-align:right;">
+-5.85
+</td>
+<td style="text-align:right;">
+-0.47
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+528
+</td>
+<td style="text-align:right;">
+528
+</td>
+<td style="text-align:right;">
+357
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.92
+</td>
+<td style="text-align:right;">
+-3.06
+</td>
+<td style="text-align:right;">
+-5.84
+</td>
+<td style="text-align:right;">
+-0.67
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+435
+</td>
+<td style="text-align:right;">
+435
+</td>
+<td style="text-align:right;">
+82
+</td>
+<td style="text-align:right;">
+14
+</td>
+<td style="text-align:right;">
+13
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.93
+</td>
+<td style="text-align:right;">
+-2.86
+</td>
+<td style="text-align:right;">
+-5.88
+</td>
+<td style="text-align:right;">
+-0.51
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+1178
+</td>
+<td style="text-align:right;">
+1178
+</td>
+<td style="text-align:right;">
+238
+</td>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.94
+</td>
+<td style="text-align:right;">
+-2.98
+</td>
+<td style="text-align:right;">
+-5.94
+</td>
+<td style="text-align:right;">
+-0.67
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+152
+</td>
+<td style="text-align:right;">
+152
+</td>
+<td style="text-align:right;">
+336
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.95
+</td>
+<td style="text-align:right;">
+-3.24
+</td>
+<td style="text-align:right;">
+-6.05
+</td>
+<td style="text-align:right;">
+-0.86
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+4
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+74
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.95
+</td>
+<td style="text-align:right;">
+-3.24
+</td>
+<td style="text-align:right;">
+-6.17
+</td>
+<td style="text-align:right;">
+-0.77
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+112
+</td>
+<td style="text-align:right;">
+112
+</td>
+<td style="text-align:right;">
+484
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.96
+</td>
+<td style="text-align:right;">
+-3.49
+</td>
+<td style="text-align:right;">
+-6.23
+</td>
+<td style="text-align:right;">
+-1.06
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+420
+</td>
+<td style="text-align:right;">
+420
+</td>
+<td style="text-align:right;">
+694
+</td>
+<td style="text-align:right;">
+17
+</td>
+<td style="text-align:right;">
+17
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.90
+</td>
+<td style="text-align:right;">
+-3.12
+</td>
+<td style="text-align:right;">
+-5.80
+</td>
+<td style="text-align:right;">
+-1.00
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+841
+</td>
+<td style="text-align:right;">
+841
+</td>
+<td style="text-align:right;">
+481
+</td>
+<td style="text-align:right;">
+16
+</td>
+<td style="text-align:right;">
+16
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.90
+</td>
+<td style="text-align:right;">
+-2.95
+</td>
+<td style="text-align:right;">
+-5.79
+</td>
+<td style="text-align:right;">
+-0.69
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+328
+</td>
+<td style="text-align:right;">
+328
+</td>
+<td style="text-align:right;">
+739
+</td>
+<td style="text-align:right;">
+32
+</td>
+<td style="text-align:right;">
+32
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.90
+</td>
+<td style="text-align:right;">
+-3.14
+</td>
+<td style="text-align:right;">
+-5.84
+</td>
+<td style="text-align:right;">
+-1.12
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+391
+</td>
+<td style="text-align:right;">
+391
+</td>
+<td style="text-align:right;">
+713
+</td>
+<td style="text-align:right;">
+14
+</td>
+<td style="text-align:right;">
+14
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.91
+</td>
+<td style="text-align:right;">
+-3.18
+</td>
+<td style="text-align:right;">
+-5.86
+</td>
+<td style="text-align:right;">
+-1.09
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+21
+</td>
+<td style="text-align:right;">
+21
+</td>
+<td style="text-align:right;">
+770
+</td>
+<td style="text-align:right;">
+19
+</td>
+<td style="text-align:right;">
+19
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.92
+</td>
+<td style="text-align:right;">
+-3.24
+</td>
+<td style="text-align:right;">
+-5.86
+</td>
+<td style="text-align:right;">
+-1.23
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+100
+</td>
+<td style="text-align:right;">
+100
+</td>
+<td style="text-align:right;">
+798
+</td>
+<td style="text-align:right;">
+35
+</td>
+<td style="text-align:right;">
+35
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.92
+</td>
+<td style="text-align:right;">
+-3.23
+</td>
+<td style="text-align:right;">
+-5.82
+</td>
+<td style="text-align:right;">
+-1.29
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+57
+</td>
+<td style="text-align:right;">
+57
+</td>
+<td style="text-align:right;">
+314
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.92
+</td>
+<td style="text-align:right;">
+-2.88
+</td>
+<td style="text-align:right;">
+-5.78
+</td>
+<td style="text-align:right;">
+-0.57
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+1407
+</td>
+<td style="text-align:right;">
+1407
+</td>
+<td style="text-align:right;">
+349
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.92
+</td>
+<td style="text-align:right;">
+-2.95
+</td>
+<td style="text-align:right;">
+-5.86
+</td>
+<td style="text-align:right;">
+-0.66
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+429
+</td>
+<td style="text-align:right;">
+429
+</td>
+<td style="text-align:right;">
+315
+</td>
+<td style="text-align:right;">
+11
+</td>
+<td style="text-align:right;">
+11
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.93
+</td>
+<td style="text-align:right;">
+-2.95
+</td>
+<td style="text-align:right;">
+-5.89
+</td>
+<td style="text-align:right;">
+-0.61
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+94
+</td>
+<td style="text-align:right;">
+94
+</td>
+<td style="text-align:right;">
+795
+</td>
+<td style="text-align:right;">
+21
+</td>
+<td style="text-align:right;">
+21
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.93
+</td>
+<td style="text-align:right;">
+-3.34
+</td>
+<td style="text-align:right;">
+-5.93
+</td>
+<td style="text-align:right;">
+-1.34
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+1461
+</td>
+<td style="text-align:right;">
+1461
+</td>
+<td style="text-align:right;">
+22
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.93
+</td>
+<td style="text-align:right;">
+-3.12
+</td>
+<td style="text-align:right;">
+-6.15
+</td>
+<td style="text-align:right;">
+-0.74
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+461
+</td>
+<td style="text-align:right;">
+461
+</td>
+<td style="text-align:right;">
+658
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.93
+</td>
+<td style="text-align:right;">
+-3.37
+</td>
+<td style="text-align:right;">
+-6.03
+</td>
+<td style="text-align:right;">
+-1.13
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+92
+</td>
+<td style="text-align:right;">
+92
+</td>
+<td style="text-align:right;">
+819
+</td>
+<td style="text-align:right;">
+21
+</td>
+<td style="text-align:right;">
+21
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.94
+</td>
+<td style="text-align:right;">
+-3.36
+</td>
+<td style="text-align:right;">
+-5.90
+</td>
+<td style="text-align:right;">
+-1.39
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+527
+</td>
+<td style="text-align:right;">
+527
+</td>
+<td style="text-align:right;">
+812
+</td>
+<td style="text-align:right;">
+28
+</td>
+<td style="text-align:right;">
+28
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.94
+</td>
+<td style="text-align:right;">
+-3.35
+</td>
+<td style="text-align:right;">
+-5.93
+</td>
+<td style="text-align:right;">
+-1.42
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+597
+</td>
+<td style="text-align:right;">
+597
+</td>
+<td style="text-align:right;">
+677
+</td>
+<td style="text-align:right;">
+18
+</td>
+<td style="text-align:right;">
+18
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.94
+</td>
+<td style="text-align:right;">
+-3.36
+</td>
+<td style="text-align:right;">
+-6.02
+</td>
+<td style="text-align:right;">
+-1.22
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+409
+</td>
+<td style="text-align:right;">
+409
+</td>
+<td style="text-align:right;">
+789
+</td>
+<td style="text-align:right;">
+38
+</td>
+<td style="text-align:right;">
+38
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.94
+</td>
+<td style="text-align:right;">
+-3.37
+</td>
+<td style="text-align:right;">
+-5.96
+</td>
+<td style="text-align:right;">
+-1.39
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+632
+</td>
+<td style="text-align:right;">
+632
+</td>
+<td style="text-align:right;">
+193
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.94
+</td>
+<td style="text-align:right;">
+-3.04
+</td>
+<td style="text-align:right;">
+-5.96
+</td>
+<td style="text-align:right;">
+-0.63
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+579
+</td>
+<td style="text-align:right;">
+579
+</td>
+<td style="text-align:right;">
+843
+</td>
+<td style="text-align:right;">
+68
+</td>
+<td style="text-align:right;">
+68
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.95
+</td>
+<td style="text-align:right;">
+-3.42
+</td>
+<td style="text-align:right;">
+-5.89
+</td>
+<td style="text-align:right;">
+-1.53
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+373
+</td>
+<td style="text-align:right;">
+373
+</td>
+<td style="text-align:right;">
+722
+</td>
+<td style="text-align:right;">
+11
+</td>
+<td style="text-align:right;">
+11
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.95
+</td>
+<td style="text-align:right;">
+-3.53
+</td>
+<td style="text-align:right;">
+-6.15
+</td>
+<td style="text-align:right;">
+-1.39
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+75
+</td>
+<td style="text-align:right;">
+75
+</td>
+<td style="text-align:right;">
+362
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.95
+</td>
+<td style="text-align:right;">
+-3.31
+</td>
+<td style="text-align:right;">
+-6.15
+</td>
+<td style="text-align:right;">
+-0.92
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+5
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+846
+</td>
+<td style="text-align:right;">
+33
+</td>
+<td style="text-align:right;">
+33
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.95
+</td>
+<td style="text-align:right;">
+-3.51
+</td>
+<td style="text-align:right;">
+-6.00
+</td>
+<td style="text-align:right;">
+-1.62
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+342
+</td>
+<td style="text-align:right;">
+342
+</td>
+<td style="text-align:right;">
+808
+</td>
+<td style="text-align:right;">
+33
+</td>
+<td style="text-align:right;">
+33
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.95
+</td>
+<td style="text-align:right;">
+-3.47
+</td>
+<td style="text-align:right;">
+-6.03
+</td>
+<td style="text-align:right;">
+-1.51
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+237
+</td>
+<td style="text-align:right;">
+237
+</td>
+<td style="text-align:right;">
+829
+</td>
+<td style="text-align:right;">
+27
+</td>
+<td style="text-align:right;">
+27
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.96
+</td>
+<td style="text-align:right;">
+-3.49
+</td>
+<td style="text-align:right;">
+-6.03
+</td>
+<td style="text-align:right;">
+-1.55
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+288
+</td>
+<td style="text-align:right;">
+288
+</td>
+<td style="text-align:right;">
+834
+</td>
+<td style="text-align:right;">
+61
+</td>
+<td style="text-align:right;">
+61
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.96
+</td>
+<td style="text-align:right;">
+-3.52
+</td>
+<td style="text-align:right;">
+-6.01
+</td>
+<td style="text-align:right;">
+-1.61
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+287
+</td>
+<td style="text-align:right;">
+287
+</td>
+<td style="text-align:right;">
+884
+</td>
+<td style="text-align:right;">
+61
+</td>
+<td style="text-align:right;">
+60
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.96
+</td>
+<td style="text-align:right;">
+-3.63
+</td>
+<td style="text-align:right;">
+-6.03
+</td>
+<td style="text-align:right;">
+-1.78
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+387
+</td>
+<td style="text-align:right;">
+387
+</td>
+<td style="text-align:right;">
+822
+</td>
+<td style="text-align:right;">
+33
+</td>
+<td style="text-align:right;">
+33
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.96
+</td>
+<td style="text-align:right;">
+-3.51
+</td>
+<td style="text-align:right;">
+-6.06
+</td>
+<td style="text-align:right;">
+-1.60
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+189
+</td>
+<td style="text-align:right;">
+189
+</td>
+<td style="text-align:right;">
+848
+</td>
+<td style="text-align:right;">
+41
+</td>
+<td style="text-align:right;">
+41
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.96
+</td>
+<td style="text-align:right;">
+-3.57
+</td>
+<td style="text-align:right;">
+-6.10
+</td>
+<td style="text-align:right;">
+-1.70
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+411
+</td>
+<td style="text-align:right;">
+411
+</td>
+<td style="text-align:right;">
+842
+</td>
+<td style="text-align:right;">
+26
+</td>
+<td style="text-align:right;">
+26
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.96
+</td>
+<td style="text-align:right;">
+-3.58
+</td>
+<td style="text-align:right;">
+-6.08
+</td>
+<td style="text-align:right;">
+-1.65
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+271
+</td>
+<td style="text-align:right;">
+271
+</td>
+<td style="text-align:right;">
+855
+</td>
+<td style="text-align:right;">
+49
+</td>
+<td style="text-align:right;">
+49
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.97
+</td>
+<td style="text-align:right;">
+-3.65
+</td>
+<td style="text-align:right;">
+-6.15
+</td>
+<td style="text-align:right;">
+-1.78
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+247
+</td>
+<td style="text-align:right;">
+247
+</td>
+<td style="text-align:right;">
+850
+</td>
+<td style="text-align:right;">
+53
+</td>
+<td style="text-align:right;">
+53
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.97
+</td>
+<td style="text-align:right;">
+-3.68
+</td>
+<td style="text-align:right;">
+-6.17
+</td>
+<td style="text-align:right;">
+-1.80
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+629
+</td>
+<td style="text-align:right;">
+629
+</td>
+<td style="text-align:right;">
+800
+</td>
+<td style="text-align:right;">
+24
+</td>
+<td style="text-align:right;">
+24
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.97
+</td>
+<td style="text-align:right;">
+-3.71
+</td>
+<td style="text-align:right;">
+-6.21
+</td>
+<td style="text-align:right;">
+-1.70
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+399
+</td>
+<td style="text-align:right;">
+399
+</td>
+<td style="text-align:right;">
+806
+</td>
+<td style="text-align:right;">
+37
+</td>
+<td style="text-align:right;">
+37
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.97
+</td>
+<td style="text-align:right;">
+-3.72
+</td>
+<td style="text-align:right;">
+-6.23
+</td>
+<td style="text-align:right;">
+-1.73
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+175
+</td>
+<td style="text-align:right;">
+175
+</td>
+<td style="text-align:right;">
+749
+</td>
+<td style="text-align:right;">
+18
+</td>
+<td style="text-align:right;">
+18
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.97
+</td>
+<td style="text-align:right;">
+-3.80
+</td>
+<td style="text-align:right;">
+-6.37
+</td>
+<td style="text-align:right;">
+-1.66
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+457
+</td>
+<td style="text-align:right;">
+457
+</td>
+<td style="text-align:right;">
+860
+</td>
+<td style="text-align:right;">
+65
+</td>
+<td style="text-align:right;">
+64
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.98
+</td>
+<td style="text-align:right;">
+-3.78
+</td>
+<td style="text-align:right;">
+-6.26
+</td>
+<td style="text-align:right;">
+-1.90
+</td>
+</tr>
+<tr>
+<td style="text-align:right;font-weight: bold;">
+636
+</td>
+<td style="text-align:right;">
+636
+</td>
+<td style="text-align:right;">
+838
+</td>
+<td style="text-align:right;">
+39
+</td>
+<td style="text-align:right;">
+39
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0.00
+</td>
+<td style="text-align:right;">
+0.99
+</td>
+<td style="text-align:right;">
+-3.97
+</td>
+<td style="text-align:right;">
+-6.47
+</td>
+<td style="text-align:right;">
+-2.03
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="optional-posterior-extraction" class="section level2">
+<h2>Optional posterior extraction</h2>
+<p>If you need custom summaries or plots, extract posterior draws
+directly. In this model, the score parameters are anchored so that the
+baseline level is 0 and the next score is 1, while Stan samples the
+positive increments in <code>sDelta</code>. Under the notation used
+below, the remaining free score parameters are reconstructed as</p>
+<p><span class="math display">\[
+s_2 = 1 + \mathtt{sDelta}_1, \qquad
+s_3 = 1 + \mathtt{sDelta}_1 + \mathtt{sDelta}_2.
+\]</span></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>sDelta_draws <span class="ot">&lt;-</span> <span class="fu">posterior</span>(fit, <span class="at">pars =</span> <span class="st">&quot;sDelta&quot;</span>)<span class="sc">$</span>sDelta</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>score_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  <span class="at">parameter =</span> <span class="fu">c</span>(<span class="st">&quot;s[2]&quot;</span>, <span class="st">&quot;s[3]&quot;</span>),</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">mean =</span> <span class="fu">c</span>(</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>    <span class="fu">mean</span>(<span class="dv">1</span> <span class="sc">+</span> sDelta_draws[, <span class="dv">1</span>]),</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>    <span class="fu">mean</span>(<span class="dv">1</span> <span class="sc">+</span> sDelta_draws[, <span class="dv">1</span>] <span class="sc">+</span> sDelta_draws[, <span class="dv">2</span>])</span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>  ),</span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>  <span class="at">lower_95 =</span> <span class="fu">c</span>(</span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>    <span class="fu">unname</span>(stats<span class="sc">::</span><span class="fu">quantile</span>(<span class="dv">1</span> <span class="sc">+</span> sDelta_draws[, <span class="dv">1</span>], <span class="at">probs =</span> <span class="fl">0.025</span>)),</span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a>    <span class="fu">unname</span>(stats<span class="sc">::</span><span class="fu">quantile</span>(<span class="dv">1</span> <span class="sc">+</span> sDelta_draws[, <span class="dv">1</span>] <span class="sc">+</span> sDelta_draws[, <span class="dv">2</span>],</span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a>                           <span class="at">probs =</span> <span class="fl">0.025</span>))</span>
+<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a>  ),</span>
+<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a>  <span class="at">upper_95 =</span> <span class="fu">c</span>(</span>
+<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a>    <span class="fu">unname</span>(stats<span class="sc">::</span><span class="fu">quantile</span>(<span class="dv">1</span> <span class="sc">+</span> sDelta_draws[, <span class="dv">1</span>], <span class="at">probs =</span> <span class="fl">0.975</span>)),</span>
+<span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a>    <span class="fu">unname</span>(stats<span class="sc">::</span><span class="fu">quantile</span>(<span class="dv">1</span> <span class="sc">+</span> sDelta_draws[, <span class="dv">1</span>] <span class="sc">+</span> sDelta_draws[, <span class="dv">2</span>],</span>
+<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a>                           <span class="at">probs =</span> <span class="fl">0.975</span>))</span>
+<span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a>  )</span>
+<span id="cb15-17"><a href="#cb15-17" tabindex="-1"></a>)</span></code></pre></div>
+<p>The table below summarizes the posterior distribution of the
+non-fixed score parameters. The expression <span class="math inline">\(\frac{1}{s_{y_2}-s_{y_1}}\log 2\)</span> gives the
+amount that <span class="math inline">\(\lambda\)</span> must increase
+to double the relative risk of force level <span class="math inline">\(y_2\)</span> over <span class="math inline">\(y_1\)</span>.</p>
+<table>
+<caption>Posterior summaries for the estimated score
+parameters</caption>
+<thead>
+<tr class="header">
+<th align="left">parameter</th>
+<th align="right">mean</th>
+<th align="right">lower_95</th>
+<th align="right">upper_95</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">s[2]</td>
+<td align="right">1.009</td>
+<td align="right">1.000</td>
+<td align="right">1.031</td>
+</tr>
+<tr class="even">
+<td align="left">s[3]</td>
+<td align="right">1.086</td>
+<td align="right">1.007</td>
+<td align="right">1.267</td>
+</tr>
+</tbody>
+</table>
+<p>The next plots show the joint and marginal posterior distributions
+for these score parameters.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">x =</span> sDelta_draws[,<span class="dv">1</span>], </span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>                  <span class="at">y =</span> sDelta_draws[,<span class="dv">2</span>]),</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x=</span>x, <span class="at">y=</span>y)) <span class="sc">+</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.05</span>, <span class="at">size =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  <span class="fu">geom_density_2d</span>(<span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">expression</span>(s[<span class="dv">2</span>] <span class="sc">-</span> <span class="dv">1</span>),</span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>       <span class="at">y =</span> <span class="fu">expression</span>(s[<span class="dv">3</span>] <span class="sc">-</span> s[<span class="dv">2</span>])) <span class="sc">+</span></span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img role="img" aria-label src="data:image/png;base64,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" alt width="100%" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">hist</span>(<span class="dv">1</span><span class="sc">+</span>sDelta_draws[,<span class="dv">1</span>], <span class="at">xlab=</span><span class="fu">expression</span>(s[<span class="dv">2</span>]), <span class="at">main=</span><span class="st">&quot;&quot;</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v=</span><span class="dv">1</span><span class="sc">+</span><span class="fu">mean</span>(sDelta_draws[,<span class="dv">1</span>]))</span></code></pre></div>
+<p><img role="img" aria-label src="data:image/png;base64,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" alt width="100%" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">hist</span>(<span class="dv">1</span><span class="sc">+</span>sDelta_draws[,<span class="dv">1</span>]<span class="sc">+</span>sDelta_draws[,<span class="dv">2</span>], </span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>     <span class="at">xlab=</span><span class="fu">expression</span>(s[<span class="dv">3</span>]), <span class="at">main=</span><span class="st">&quot;&quot;</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v=</span><span class="dv">1</span><span class="sc">+</span><span class="fu">mean</span>(sDelta_draws[,<span class="dv">1</span>])<span class="sc">+</span><span class="fu">mean</span>(sDelta_draws[,<span class="dv">2</span>]))</span></code></pre></div>
+<p><img role="img" aria-label src="data:image/png;base64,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" alt width="100%" style="display: block; margin: auto;" /></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
